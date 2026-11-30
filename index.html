@@ -216,16 +216,16 @@
 
   <div class="grid g4" style="margin-top:26px">
     <div class="stat"><div class="v">101M</div><div class="l">people with diabetes in India</div></div>
-    <div class="stat"><div class="v">Daily</div><div class="l">passive test, zero effort</div></div>
+    <div class="stat"><div class="v">Daily</div><div class="l">passive test, no effort</div></div>
     <div class="stat"><div class="v">10</div><div class="l">markers in the MVP urine panel</div></div>
     <div class="stat"><div class="v">Cartridge</div><div class="l">recurring revenue engine</div></div>
   </div>
 
   <div class="grid g2" style="margin-top:24px">
-    <div class="card"><div class="n">WHAT WE ARE DOING</div><h3>Passive daily diagnostics, built into the toilet</h3><p>A full-commode device whose bowl shape separates urine from flush water on its own, then measures markers electrochemically on that clean sample once a day and shows a simple trend and status in an app. The first version, WeScreen Lite, is for homes; a planned hospital study checks the readings first.</p></div>
+    <div class="card"><div class="n">WHAT WE ARE DOING</div><h3>Passive daily diagnostics, built into the toilet</h3><p>A full-commode device whose bowl shape separates urine from flush water on its own, then reads markers on that clean sample once a day (three by electrodes, seven by reagent pads) and shows a simple trend and status in an app. The first version, WeScreen Lite, is for homes; a planned hospital study checks the readings first.</p></div>
     <div class="card"><div class="n">WHY IT MATTERS</div><h3>Kidney damage is often silent</h3><p>Diabetes and high blood pressure are widespread in India and can harm the kidneys for years without symptoms, while checks happen once a year at best. A daily check that people do not have to think about is closer to infrastructure than a gadget.</p></div>
     <div class="card"><div class="n">WHAT MOTIVATES US</div><h3>Make the earliest signal the easiest to get</h3><p>The earliest signs of kidney stress, diabetes control and infection often show in urine. If screening takes no effort, more people may catch them in time; whether it does is a question for the clinical study.</p></div>
-    <div class="card"><div class="n">THE TECHNOLOGY</div><h3>Sensing on a separated sample</h3><p>Glucose, pH and specific gravity are read electrochemically as values; seven markers use standard reagent pads. The bowl separates urine from flush water, the sample is drawn only while urine flows, and a specific-gravity check, one of several sample-quality checks, rejects diluted samples. Reading a separated sample is the planned advantage over optical rivals, to be proven in the clinical study.</p></div>
+    <div class="card"><div class="n">THE TECHNOLOGY</div><h3>Sensing on a separated sample</h3><p>Glucose, pH and specific gravity are read electrochemically as values; seven markers use standard reagent pads. The bowl separates urine from flush water, the sample is drawn only while urine flows, and a specific-gravity check, one of several sample-quality checks, rejects diluted samples. Reading a separated sample is the planned difference from rivals that clip on or test in the bowl, to be proven in the clinical study.</p></div>
   </div>
 
   <div class="call navy"><span class="cl">The research this stands on</span><p>The concept builds on published, peer-reviewed work on passive toilet-based diagnostics, including a Stanford study in Nature Biomedical Engineering that showed toilet-based monitoring is feasible in a research setting. It also builds on the Laufen save! toilet, developed with EOOS and the Swiss institute Eawag, which separates urine from flush water using bowl geometry alone. Electrochemical biosensing is long established. We are combining established methods in a new form; whether the combination works is still to be shown.</p></div>
@@ -235,7 +235,7 @@
   <p class="sintro">For the technical reader. This is the real signal chain, end to end, from a drop of urine to a number on a phone. Every stage below uses established methods; where a term is unavoidable it is explained in plain words.</p>
 
   <div class="grid g2">
-    <div class="card"><div class="n">STAGE 1 · THE SENSING ELEMENT</div><h3 style="margin-top:5px">Electrochemistry turns a molecule into a current</h3><p>The cartridge holds a small three-electrode cell (working, counter, reference). For a marker like glucose, an enzyme on the working electrode (glucose oxidase) reacts with it and releases electrons. That produces a tiny electrical current proportional to how much glucose is present. This is amperometry, the same principle as a handheld glucometer. Markers like pH use a potential difference instead (potentiometry). A few markers still use a reagent pad read by a light sensor, the same chemistry as a dipstick, read by the machine instead of the eye.</p></div>
+    <div class="card"><div class="n">STAGE 1 · THE SENSING ELEMENT</div><h3 style="margin-top:5px">Electrochemistry turns a molecule into a current</h3><p>Each monthly cartridge holds 30 single-use test cells, each sealed under foil; one is opened per test. Each cell has a small three-electrode cell (working, counter, reference) and seven reagent pads. For a marker like glucose, an enzyme on the working electrode (glucose oxidase) reacts with it and releases electrons. That produces a tiny electrical current proportional to how much glucose is present. This is amperometry, the same principle as a handheld glucometer. Markers like pH use a potential difference instead (potentiometry). A few markers still use a reagent pad read by a light sensor, the same chemistry as a dipstick, read by the machine instead of the eye.</p></div>
 
     <div class="card"><div class="n">STAGE 2 · THE ANALOG FRONT END</div><h3 style="margin-top:5px">A clean signal, then a number</h3><p>The raw current is in the microamp range, so an analog front-end amplifies it, filters out noise, and an analog-to-digital converter turns it into a digital value the microcontroller can use. Temperature is measured at the same time, because reaction rates drift with temperature, and the reading is compensated for it. Nothing here is exotic; these are standard biosensor electronics.</p></div>
 
@@ -245,7 +245,7 @@
 
     <div class="card"><div class="n">STAGE 5 · IDENTITY FUSION</div><h3 style="margin-top:5px">Three signals combined into one decision</h3><p>The device does not use one sign of identity, it combines three. Before any sample is taken, two signals must point to a registered member: (1) Bluetooth signal strength from a registered phone, and (2) a behaviour signal that combines the person's usual weight on the seat and usual time of day into one score; no match means no sample. After the reading, (3) the person's usual urine pattern is checked as the third signal. The method is planned and untested. Each gives a confidence score; only if the combined score clears a threshold is the reading saved to that person. Below the threshold it is marked unverified and never scored. This is standard sensor fusion, the same idea a phone uses to decide it is really you.</p></div>
 
-    <div class="card"><div class="n">STAGE 6 · EDGE THEN CLOUD</div><h3 style="margin-top:5px">The device does the fast part, the cloud does the smart part</h3><p>The on-device microcontroller handles acquisition, calibration, temperature compensation and the sample-quality checks, plus a first-pass in-range check, so it works even before it syncs. The corrected, identified reading is then sent encrypted to the cloud, which attaches it to the person's trend, applies the fixed, published alert rules (persistence and context), and drives the app and the physician dashboard. The AI layer summarises trends; it does not decide alerts. Data handling is built to be DPDP-compliant, and only consented data ever leaves the device.</p></div>
+    <div class="card"><div class="n">STAGE 6 · EDGE THEN CLOUD</div><h3 style="margin-top:5px">The device does the fast part, the cloud does the smart part</h3><p>The on-device microcontroller handles acquisition, calibration, temperature compensation and the sample-quality checks, plus a first-pass in-range check, so it works even before it syncs. The corrected, identified reading is then sent encrypted to the cloud, which attaches it to the person's trend, applies the fixed, published alert rules (persistence and context), and drives the app and the physician dashboard. The AI layer summarises trends; it does not decide alerts. Data handling is designed for DPDP compliance, and only consented data ever leaves the device.</p></div>
 
     <div class="card"><div class="n">STAGE 7 · THE CLEANING CONTROL LOOP</div><h3 style="margin-top:5px">Actuate, flush, then verify before re-arming</h3><p>After each use the controller drives a micro-pump and valves to run a water-jet rinse and a channel flush. A verification sensor then reads the cleaned channel against a clean baseline. Only when that check passes does the device re-arm to accept the next person. It is a closed control loop: act, measure, confirm, proceed.</p></div>
 
@@ -255,7 +255,7 @@
   <div class="call gold"><span class="cl">Technical note</span><p>The individual stages use established, commercial technology. The engineering work that remains is making them perform together in one fixture: separation efficiency measured on our own bowl geometry, repeatability under 10 percent, detection limits below clinical thresholds, agreement with hospital lab results, and reliable identity fusion in a real household. EOOS validated their geometry with infrared study of real voids plus a laboratory rig that reproduces male and female urination, and we would use the same method. These are validation tasks, listed on the Validation tab, not open research questions.</p></div>
 
     <div class="call teal"><span class="cl">The ask, in one line</span><p>A seed of ₹11.50 crore (a ₹0.50 crore BIRAC BIG grant first, ₹11.00 crore equity in two tranches of ₹5 crore and ₹6 crore at the same valuation) takes WeScreen Lite to clinical performance data; a Series A of about ₹12 crore at month 25 funds the home launch after the CDSCO Class C licence.</p></div>
-    <div class="call navy"><span class="cl">Key risks and governance</span><p>Key risks: demand at ₹82,600 including GST, clinical accuracy, and licence timing; a 12-month licence delay would need spending cuts or a bridge. Proposed governance for the seed: a board of two founders, a seed-investor nominee and an independent clinical or regulatory director; tranches released on milestones; monthly reporting on cash, burn and runway; quarterly board meetings; annual audit by a chartered accountant firm.</p></div>
+    <div class="call navy"><span class="cl">Key risks and governance</span><p>Key risks: demand at ₹82,600 including GST, clinical accuracy, and licence timing; a six-month licence delay is tested and still funded, and a 12-month delay is disclosed as a risk. Proposed governance for the seed: a board of two founders, a seed-investor nominee and an independent clinical or regulatory director; tranches released on milestones; monthly reporting on cash, burn and runway; quarterly board meetings; annual audit by a chartered accountant firm.</p></div>
 </section>
 
 <!-- ===== TAB: WHY INVEST ===== -->
@@ -265,12 +265,12 @@
   <p class="sintro">Why this is worth backing and how it could be built, with the evidence for each claim and the risk stated next to it.</p>
 
   <div class="grid g2">
-    <div class="card"><div class="n">1 · THE PROBLEM IS HUGE AND GROWING</div><h3 style="margin-top:5px">Chronic disease, caught too late</h3><p>India has one of the world's largest diabetes and kidney-disease burdens, and screening is rare because it takes effort and a clinic. A test that costs the user nothing to take, every day, can prompt a lab check for people who would otherwise wait for the annual check-up.</p></div>
+    <div class="card"><div class="n">1 · THE PROBLEM IS HUGE AND GROWING</div><h3 style="margin-top:5px">Chronic disease, caught too late</h3><p>India has one of the world's largest diabetes and kidney-disease burdens, and screening is rare because it takes effort and a clinic. A test that takes no effort, every day, can prompt a lab check for people who would otherwise wait for the annual check-up.</p></div>
     <div class="card"><div class="n">2 · WHY NOW</div><h3 style="margin-top:5px">The pieces finally exist</h3><p>Cheap electrochemical sensors, reliable home connectivity, and Indian medical-device manufacturing under Make-in-India all exist today. Stanford showed toilet-based monitoring is feasible in a research setting (peer-reviewed). The parts exist; the integrated device still has to be built and tested.</p></div>
     <div class="card"><div class="n">3 · WHERE THE EDGE COULD COME FROM</div><h3 style="margin-top:5px">Chemistry on a separated sample</h3><p>Most rivals clip onto a toilet or test in the bowl. We plan to read urine the bowl has separated from flush water: three markers as values and seven as graded levels, for a doctor to confirm. Copying that needs new hardware, chemistry and a regulatory path. It is still to be proven in the clinical study.</p></div>
       <div class="card"><div class="n">4 · THE BUSINESS EARNS ON REPEAT</div><h3 style="margin-top:5px">A profitable device, then monthly cartridges</h3><p>Homes buy WeScreen Lite at ₹70,000 before GST (₹82,600 with GST), a 67% gross margin that recovers the acquisition cost on the day of sale. Each home then adds about ₹8,048 a year from cartridges (58% margin) and the optional subscription while it stays active.</p></div>
       <div class="card"><div class="n">5 · A CREDIBLE FIRST MARKET</div><h3 style="margin-top:5px">Evidence first, then homes</h3><p>A prospective hospital partner, still to be signed, would run the clinical study that checks the readings against the lab; nothing is sold to hospitals. WeScreen Lite then launches to premium households through doctors and sanitaryware dealers. Any hospital or care-home product is a later version, not in this plan.</p></div>
-      <div class="card"><div class="n">6 · MONEY IS SPENT IN STAGES</div><h3 style="margin-top:5px">Phase-gated, low blind risk</h3><p>Seed tranche 1 at month 1, tranche 2 at month 13 on a working MVP and test licence, Series A at month 25 on clinical data. Twelve stress tests stay funded, and a six-month Series A delay is covered by deferring hiring.</p></div>
+      <div class="card"><div class="n">6 · MONEY IS SPENT IN STAGES</div><h3 style="margin-top:5px">Phase-gated, low blind risk</h3><p>Seed tranche 1 at month 1, tranche 2 at month 13 on a working MVP and test licence, Series A at month 25 on clinical data. All thirteen stress cases stay funded, and a six-month Series A delay is covered by deferring hiring.</p></div>
   </div>
 
   <div class="divider"></div>
@@ -280,14 +280,14 @@
     <thead><tr><th>Question an investor asks</th><th>Answer</th><th>Risk &amp; mitigation</th></tr></thead>
     <tbody>
       <tr><td>Does the core science work?</td><td><span class="chip g">Proven elsewhere</span> Electrochemical urine sensing is established, and passive urine separation by bowl geometry is used in a commercial toilet. Combining them is still to be proven.</td><td>The principles are established; the integrated system is not yet tested. Remaining work is measuring separation efficiency on our own bowl, and licensing or designing around the existing urine-trap IP.</td></tr>
-      <tr><td>Can it be built in India at cost?</td><td><span class="chip g">Yes</span> Every part has a named Indian supplier: ceramic, cartridge lines, electronics.</td><td>Low risk. Real quotes still needed; that is the cost worksheet's job.</td></tr>
+      <tr><td>Can it be built in India at cost?</td><td><span class="chip g">Yes</span> Partners make the ceramic body and circuit boards; WeScreen makes the cartridges and does final assembly (Cost model tab). Candidate suppliers are identified; quotes are the next step.</td><td>Low risk. Real quotes still needed; that is the cost worksheet's job.</td></tr>
       <tr><td>Will the readings be accurate enough?</td><td><span class="chip a">To be proven</span> Accuracy in a real bowl must be validated against lab references.</td><td>Medium risk. Mitigation: a bench partnership (IISc or IIT Madras) before scale.</td></tr>
       <tr><td>Can it tell family members apart?</td><td><span class="chip a">To be proven</span> Three signals: phone (Bluetooth), behaviour (usual weight and time of day, combined) and urine pattern, checked after the reading. Planned, untested.</td><td>Medium risk. Mitigation: pilot testing in real households, plus flag-and-skip when unsure.</td></tr>
       <tr><td>Is it hygienic between users?</td><td><span class="chip a">To be proven</span> Rinse, flush and verify is the planned design.</td><td>Medium risk. Mitigation: show no measurable carry-over in lab testing.</td></tr>
       <tr><td>Is it legal to sell?</td><td><span class="chip a">In progress</span> CDSCO pathway mapped; India-specific clinical evaluation is mandatory.</td><td>Managed risk. Mitigation: regulatory built into the funded plan and timeline.</td></tr>
     </tbody>
   </table></div>
-  <div class="call teal"><span class="cl">Bottom line</span><p>The underlying principles are established and the parts exist, so the open work is engineering and validation of the integrated device. The open items are all ordinary, testable, and funded in stages. That is exactly the risk profile a disciplined investor wants: real upside, and the unknowns are known, bounded, and being closed.</p></div>
+  <div class="call teal"><span class="cl">Bottom line</span><p>The underlying principles are established and the parts exist, so the open work is engineering and validation of the integrated device. The open items are all ordinary, testable, and funded in stages. The unknowns are named, bounded, and tied to funded milestones.</p></div>
 
 </section>
 
@@ -324,14 +324,14 @@
 <section class="tab" data-title="Architecture" id="t-arch">
   <div class="eyebrow">Architecture, technical documentation and feasibility</div>
   <h2>How it works, in plain terms</h2>
-  <p class="sintro">The whole design rests on one choice: let the bowl separate urine from flush water by its own shape, then measure molecules electrochemically on that clean sample, instead of testing a diluted bowl. Everything else follows from that. Each layer below is tagged by how proven it is, so nothing reads as a claim it has not earned.</p>
+  <p class="sintro">The whole design rests on one choice: let the bowl separate urine from flush water by its own shape, then read it with electrodes and reagent pads, instead of testing a diluted bowl. Everything else follows from that. Each layer below is tagged by how proven it is, so nothing reads as a claim it has not earned.</p>
 
   <div class="call navy"><span class="cl">First, the simplest version</span><p>Think of the strip a diabetic dips in urine, or the sensor in a glucometer. WeScreen does the same kind of chemistry, but automatically, inside the toilet, once a day. The key design decision is where the sample comes from, and the answer is not the bowl water. Bowl water would dilute a sample five to fifteen times over and make the reading meaningless. So the bowl itself is shaped to do the separating. Urine runs slowly and clings to the ceramic, so a curve in the bowl guides it into a hidden channel. Flush water moves fast, shoots straight past that channel, and goes down the main drain. It is the same reason tea dribbles down a teapot spout when you pour slowly but arcs cleanly when you pour fast. No pump, no sensor, no moving parts, and nothing for the user to do. The device then takes about a millilitre of that clean urine and tests it.</p></div>
 
   <h3 style="margin:6px 0 10px">How it works, in five everyday steps</h3>
   <div class="grid g3" style="margin-bottom:8px">
     <div class="card"><div class="n">STEP 1</div><h3 style="margin-top:4px">The bowl separates the urine</h3><p>The bowl’s shape guides slow-moving urine into a hidden channel, while fast flush water shoots past it to the drain. The first second of the stream goes to the drain, then a timed valve draws about a millilitre mid-flow, before any washing. Nothing for the user to do.</p></div>
-    <div class="card"><div class="n">STEP 2</div><h3 style="margin-top:4px">The cartridge reacts</h3><p>The sample reaches three electrodes and seven reagent pads in a replaceable cartridge. Each pad reacts to one marker, the same idea as a test strip, but read by the machine.</p></div>
+    <div class="card"><div class="n">STEP 2</div><h3 style="margin-top:4px">The cartridge reacts</h3><p>The sample reaches a fresh, foil-sealed test cell with three electrodes and seven reagent pads; a monthly cartridge holds 30 cells. Each pad reacts to one marker, the same idea as a test strip, but read by the machine.</p></div>
     <div class="card"><div class="n">STEP 3</div><h3 style="margin-top:4px">It reads a value or a level</h3><p>Glucose, pH and specific gravity become numbers. The other seven pads are read by a light sensor as graded levels, more consistently than by eye.</p></div>
     <div class="card"><div class="n">STEP 4</div><h3 style="margin-top:4px">It checks the sample is valid</h3><p>It estimates specific gravity to check the sample is within the scoring range. Outside 1.003 to 1.030 it reports nothing.</p></div>
     <div class="card"><div class="n">STEP 5</div><h3 style="margin-top:4px">The phone shows it</h3><p>A simple in-range or out-of-range status and a trend appear in the app. The app first checks the user's context, such as period days or medicines. A doctor is alerted only if a change persists, except ketones in a person with diabetes, which prompt a same-day check.</p></div> <div class="card"><div class="n">INTENDED USE (DRAFT)</div><h3 style="margin-top:4px">What it is for, and what it is not</h3><p>A home urine analyser that measures ten urine markers, three as values and seven as graded levels, for registered household members, to flag changes for review by a doctor. It does not diagnose disease or replace laboratory tests. Final wording is agreed with CDSCO; the age range of users is set with the clinical study.</p></div>
@@ -348,7 +348,7 @@
     <div class="card"><div class="n">LAYER 1 · SENSING</div><h3>Electrode and reagent-pad cartridge <span class="eb proven">Known chemistry</span></h3><p>Electrodes read glucose, pH and specific gravity as values; seven reagent pads, the chemistry of standard urine strips, are read by a light sensor that measures pad colour (reflectance photometry) as graded levels. Enzyme glucose sensing is a widely used biosensor format.</p></div>
     <div class="card" style="border-color:var(--tealline);background:var(--tealtint)"><div class="n" style="color:var(--teal)">LAYER 0 · PASSIVE SEPARATION</div><h3>Urine-diverting bowl geometry <span class="eb proven">Commercial product</span></h3><p>A curve moulded into the bowl uses the teapot effect: slow urine clings to the ceramic and is guided into a concealed channel, fast flush water overshoots it and goes to the drain. No valve, no sensor, no moving parts, nothing for the user to do. Laufen save!, a commercial toilet since 2019, uses the same principle with seated users. Specific gravity is then one sample-quality check: outside 1.003 to 1.030, no result is issued. Passing it does not by itself make a reading accurate.</p></div>
     <div class="card"><div class="n">LAYER 3 · READER</div><h3>Controller and self-clean <span class="eb proven">Standard parts</span></h3><p>Sealed electronics, a low-power microcontroller, Wi-Fi and BLE, and the cleaning system. No exotic parts, which is why India-first manufacture is realistic.</p></div>
-    <div class="card"><div class="n">LAYER 4 · INTELLIGENCE</div><h3>App and cloud AI <span class="eb proven">Established</span></h3><p>Applies the context rules (period days, medicines, supplements, symptoms) before any alert, then turns readings into a daily trend with a physician dashboard. The rules are a fixed table from published interference lists, not a self-learning algorithm.</p></div>
+    <div class="card"><div class="n">LAYER 4 · INTELLIGENCE</div><h3>App and cloud AI <span class="eb validate">Planned</span></h3><p>Applies the context rules (period days, medicines, supplements, symptoms) before any alert, then turns readings into a daily trend with a physician dashboard. The rules are a fixed table from published interference lists, not a self-learning algorithm.</p></div>
   </div>
 
   <div class="divider"></div>
@@ -697,7 +697,7 @@
 <section class="tab" data-title="Survey" id="t-survey">
   <div class="eyebrow">Market survey and how we responded</div>
   <h2>What the survey told us, and what we changed</h2>
-  <p class="sintro">We ran a primary survey of prospective users, mostly metro households, plus institutional conversations. The findings shaped the go-to-market, the pricing and the evidence plan. Here is each finding and the concrete response.</p>
+  <p class="sintro">We ran a concept-blind survey (respondents were not told the product is a toilet) of 140 people, 87% in metro households. It is a convenience sample, so the findings are exploratory. The findings shaped the go-to-market, the pricing and the evidence plan. Here is each finding and the concrete response.</p>
   <div class="grid g4" style="margin-bottom:20px">
     <div class="stat"><div class="v">140</div><div class="l">survey respondents</div></div>
     <div class="stat"><div class="v">87%</div><div class="l">metro households</div></div>
@@ -708,10 +708,10 @@
     <thead><tr><th>Survey finding</th><th>What it means</th><th>How we addressed it</th></tr></thead>
     <tbody>
             <tr><td><strong>71% would buy only if clinically validated</strong></td><td>Trust is the real barrier, not interest</td><td>Evidence-first go-to-market. A planned hospital clinical study checks the readings before WeScreen Lite is sold to any home. Validation is the plan, not an afterthought.</td></tr>
-      <tr><td><strong>Most expect the device under ₹50,000</strong></td><td>Price sensitivity is high</td><td>The MVP is priced at ₹70,000 against a ₹23,080 unit cost. The gap to the ₹50,000 many people expect is stated openly: the price is tested with buyers before launch, ₹59,999 still breaks even in Year 5 and ₹49,999 does not.</td></tr>
+      <tr><td><strong>Most expect the device under ₹50,000</strong></td><td>Price sensitivity is high</td><td>The MVP is priced at ₹70,000 against a ₹23,080 unit cost. The gap to the ₹50,000 many people expect is stated openly: the price is tested with buyers before launch, at ₹59,999 EBITDA still turns positive in Year 5; at ₹49,999 it does not, though the plan stays funded.</td></tr>
       <tr><td><strong>31% held back from buying by uncertainty about the technology (33% by cost)</strong></td><td>People do not understand or trust the tech yet</td><td>Plain-language results, a visible sample-quality step, and physician involvement in the loop. The simulator and this demo exist partly to remove that uncertainty.</td></tr>
-            <tr><td><strong>Strong interest from elder-care and clinics</strong></td><td>Institutions feel the pain most</td><td>Noted for a later version. The first version, WeScreen Lite, is for homes only; an institutional product would need its own design (patient identification) and validation.</td></tr>
-      <tr><td><strong>Privacy raised repeatedly</strong></td><td>A shared health device worries people</td><td>Private by default, passive identification, guests not tested, and DPDP-compliant data handling. The whole identity design answers this.</td></tr>
+            <tr><td><strong>58% test once a year or less; 79% have a lifestyle disease (NCD) in the household</strong></td><td>The need is real, and current testing is rare</td><td>A daily, effortless test at home fills the gap between annual check-ups. This supports homes as the first market.</td></tr>
+      <tr><td><strong>61% rate their interest 4 or 5 out of 5</strong></td><td>Interest is not purchase intent</td><td>Treated as a signal only. A willingness-to-pay study of at least 300 households and refundable pre-orders test real demand before launch.</td></tr>
     </tbody>
   </table></div>
     <div class="call teal"><span class="cl">The through-line</span><p>The survey pushed us away from a gadget launch and toward evidence first: a planned hospital clinical study checks the readings, then WeScreen Lite is sold to homes as a premium, clinically backed product. That answers the two biggest findings, trust and price, at once.</p></div>
@@ -1025,8 +1025,11 @@
       <tr><td>Freight, crating and installation</td><td>3,750</td><td>5%</td></tr>
       <tr><td><strong>Unit cost</strong></td><td><strong>23,080</strong></td><td>33%</td></tr>
       <tr><td><strong>Gross margin at ₹70,000</strong></td><td><strong>46,920</strong></td><td>67%</td></tr>
-      <tr><td>Less warranty (4.5%) and channel margin (15%)</td><td>13,650</td><td>20%</td></tr>
+      <tr><td>Less warranty (4.5%)</td><td>3,150</td><td>4.5%</td></tr>
+      <tr><td>Less dealer and payment margin (15%)</td><td>10,500</td><td>15%</td></tr>
       <tr><td><strong>Contribution per home device</strong></td><td><strong>33,270</strong></td><td>48%</td></tr>
+      <tr><td>Less acquisition cost (marketing and demos)</td><td>8,000</td><td>11%</td></tr>
+      <tr><td><strong>Contribution after acquisition</strong></td><td><strong>25,270</strong></td><td>36%</td></tr>
     </tbody>
   </table></div>
   <div class="call teal"><span class="cl">Fixed after the 22 November review</span><p>The ₹24,000 one-time setup share is no longer loaded onto each unit. Tooling, software and patents are capitalised and depreciated over five years; clinical and regulatory costs are expensed as R&amp;D. So the unit cost is what one more device costs to build, ₹23,080, and the home device is profitable in its own right, not sold near cost.</p></div>
@@ -1071,13 +1074,13 @@
     <div class="card"><p><strong>1.</strong> Device sale</p></div>
       <div class="card"><p><strong>2.</strong> Cartridge subscription</p></div>
       <div class="card"><p><strong>3.</strong> Intelligence subscription</p></div>
-      <div class="card"><p><strong>4.</strong> Extra cartridges for more family members (later)</p></div>
+      <div class="card"><p><strong>4.</strong> Extra cartridges for more family members (available at the same price; not counted in the model)</p></div>
       <div class="card"><p><strong>5.</strong> Institutional versions (planned, after post-MVP research)</p></div>
     <div class="card"><p><strong>6.</strong> Physician dashboard licensing</p></div>
-    <div class="card"><p><strong>7.</strong> Anonymised, consented data insights (DPDP-compliant)</p></div>
+    <div class="card"><p><strong>7.</strong> Anonymised, consented data insights (designed for DPDP compliance)</p></div>
     <div class="card"><p><strong>8.</strong> Extended warranty and service</p></div>
   </div>
-  <div class="call gold"><span class="cl">The professor's caution, kept in view</span><p>Any data-based revenue must be strictly consent-based and DPDP-compliant. It is listed last on purpose, never as the primary model. The cartridge remains the engine.</p></div>
+  <div class="call gold"><span class="cl">The professor's caution, kept in view</span><p>Any data-based revenue must be strictly consent-based and comply with the DPDP Act. It is listed last on purpose, never as the primary model. The cartridge remains the engine.</p></div>
     <div class="call teal"><span class="cl">Why this model is coherent</span><p>The device is profitable on its own, so each sale pays for its acquisition; cartridges and the subscription then add income for as long as the home stays active. Only streams 1 to 3, all from WeScreen Lite in homes, are in the financial model. The others are later and not in the numbers. Nothing is sold before the CDSCO licence in month 30.</p></div>
   <h3 style="margin:22px 0 8px">Five-year plan, WeScreen Lite only (₹ crore, before GST, indicative)</h3>
   <div class="tw"><table>
@@ -1111,26 +1114,26 @@
 <!-- ===== TAB 11: COMPETITION ===== -->
 <section class="tab" data-title="Market positioning" id="t-comp">
   <div class="eyebrow">Market positioning · the MVP, function by function</div>
-  <h2>What our MVP does that the others cannot</h2>
+  <h2>How our MVP compares, function by function</h2>
   <p class="sintro">This compares the launch MVP against the products people will name, capability by capability. It is about what the first product does today, not tiers or future features. Details are from each company's public product information. Legend: check means yes, tilde means partial, cross means no.</p>
   <div class="tw"><table>
     <thead><tr><th>Capability</th><th>WeScreen MVP</th><th>Withings U-Scan</th><th>Kohler Dekoda</th><th>TOTO</th><th>Throne</th></tr></thead>
     <tbody>
       <tr><td>The toilet itself, not a clip-on or add-on</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓ full commode</td><td>✕ clip-on</td><td>✕ add-on</td><td>✓ toilet</td><td>✕ device</td></tr>
       <tr><td>Separates urine from flush water, so the sample is not diluted</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
-      <tr><td>Nothing to aim at, press, or launch in an app</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓ passive</td><td>✕ seated + app</td><td>~</td><td>n/a</td><td>✕</td></tr>
+      <tr><td>Nothing to aim at, press, or launch in an app</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓ passive</td><td>✕ seated + app</td><td>~</td><td>✓</td><td>✕</td></tr>
       <tr><td>Readings as numbers</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">~ 3 of 10 as values, rest graded</td><td>~ optical, limited</td><td>✕ imaging</td><td>✕</td><td>✕ imaging</td></tr>
       <tr><td>Ten-marker urinalysis panel</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓ 10 markers</td><td>~ 4 (SG, pH, ketones, vitamin C)</td><td>✕</td><td>0 to 2</td><td>✕</td></tr>
       <tr><td>Tells household members apart automatically</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓ passive ID</td><td>✓ Stream ID</td><td>~</td><td>✕</td><td>✕</td></tr>
-      <tr><td>Guests not tested, consent-gated privacy</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓</td><td>✕</td><td>✕</td><td>n/a</td><td>✕</td></tr>
+      <tr><td>Guests not tested, consent-gated privacy</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td></tr>
       <tr><td>Rejects an invalid, too-dilute sample</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓ sample-quality check</td><td>~ reads SG as hydration</td><td>✕</td><td>✕</td><td>✕</td></tr>
       <tr><td>Result and trend to phone, physician alert on threshold</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓</td><td>~ app trend</td><td>~</td><td>✕</td><td>~</td></tr>
-      <tr><td>Self-clean and verify between users</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓</td><td>~ flush-clean</td><td>~</td><td>n/a</td><td>✕</td></tr>
+      <tr><td>Self-clean and verify between users</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">✓</td><td>~ flush-clean</td><td>~</td><td>✕</td><td>✕</td></tr>
       <tr><td>Price</td><td style="background:var(--tealtint);font-weight:600;color:var(--teal)">₹70,000 before GST (₹82,600 with GST)</td><td>USD 379.95 (≈ ₹35,700) + subscription</td><td>USD 599 (≈ ₹56,300) + subscription</td><td>Premium</td><td>Niche</td></tr>
     </tbody>
   </table></div>
-  <div class="call teal"><span class="cl">The one-line position</span><p>The others are accessories or non-diagnostic toilets. Among the products we reviewed, none combines being the toilet itself, separating the sample from flush water and reporting a ten-marker panel. WeScreen Lite is designed to, subject to the clinical study. Withings also tells household members apart (Stream ID); our addition there is that guests are not tested and nothing is stored. A clip-on cannot copy the separation without becoming a toilet, and an optical reader cannot copy the chemistry without a three-to-five-year rebuild.</p></div>
-  <div class="call gold"><span class="cl">Fair to the competition</span><p>Withings is a real, shipping product with a polished app, multi-user Stream ID and four readings (specific gravity, pH, ketones, vitamin C). Our advantage is not that it is weak; it is that a built-in diverting fixture solves what a clip-on structurally cannot: dilution of the sample by flush water, and a ten-marker panel. Prices converted at ₹94 to the US dollar, November 2026.</p></div>
+  <div class="call teal"><span class="cl">The one-line position</span><p>The rivals we reviewed clip on, test in the bowl, or are premium toilets without a urine test. We did not find a reviewed product that is the toilet itself, separates the sample from flush water and reports a ten-marker panel. WeScreen Lite is designed to, subject to the clinical study. Withings also tells household members apart (Stream ID); our addition there is that guests are not tested and nothing is stored. Our hypothesis: a clip-on cannot add the separation without becoming a toilet, and an optical reader would need re-engineering and its own regulatory approval to read a separated sample.</p></div>
+  <div class="call gold"><span class="cl">Fair to the competition</span><p>Withings is a real, shipping product with a polished app, multi-user Stream ID and four readings (specific gravity, pH, ketones, vitamin C). Our intended difference is not that it is weak: a built-in diverting fixture is designed to avoid dilution of the sample by flush water and to carry a ten-marker panel, which the clinical study must show. Prices converted at ₹94 to the US dollar, November 2026.</p></div>
 </section>
 
 <!-- ===== TAB 12: INNOVATION & PATENTS ===== -->
@@ -1143,7 +1146,7 @@
       <p style="margin-top:8px"><strong>Withings U-Scan</strong> optical clip-on, US 2023/0062797.<br><strong>Kohler Dekoda</strong> imaging add-on.<br><strong>TOTO</strong> wellness sensing.<br><strong>Stanford</strong> broad smart-toilet and in-bowl stool camera, US 11,604,177 B1.</p></div>
     <div class="card" style="background:var(--rusttint);border-color:#E6C9C6"><div class="n" style="color:var(--rust)">WHAT WE AVOID ON PURPOSE</div>
       <p style="margin-top:8px">✕ No broad smart-toilet claim (Stanford's category).<br>✕ No in-bowl camera or stool imaging (Stanford).<br>✕ No optical clip-on copy (Withings).<br>✕ No borrowed branding or wording.</p></div>
-    <div class="card" style="background:var(--tealtint);border-color:var(--tealline)"><div class="n" style="color:var(--teal)">WHAT IS GENUINELY OURS</div>
+    <div class="card" style="background:var(--tealtint);border-color:var(--tealline)"><div class="n" style="color:var(--teal)">WHAT WE BELIEVE IS OURS</div>
       <p style="margin-top:8px">✓ Diagnostic integration into a urine-diverting fixture.<br>✓ Capability-unlocking cartridge.<br>✓ Consent-gated activation.<br>✓ Between-user reset verification.</p></div>
   </div>
   <div class="call navy"><span class="cl">The plain verdict</span><p>The rivals we reviewed clip on, test in the bowl, or are premium toilets without a urine test. Our MVP is designed to be the commode itself, separating urine from flush water by shape, reporting a ten-marker panel, and protecting every user through consent-gated testing. We did not find that combination in the products we reviewed. It is our own concept and design.</p></div>
@@ -1160,7 +1163,7 @@
       <tr><td><strong>Between-user reset verification</strong></td><td><span class="chip a">Moderate</span></td><td>A flush-then-verify sequence that confirms the channel is clean before accepting the next sample.</td></tr>
     </tbody>
   </table></div>
-  <div class="call gold"><span class="cl">Caveat</span><p>The idea of a consumable that unlocks functions also exists in other industries, such as printers and lab analysers. In-bowl automated sampling is already commercial (Withings), and passive urine diversion is already commercial and patented (EOOS / Laufen save!). A registered patent agent must run a full cross-field search before we file, and claims must be drafted narrowly around what is ours, not the general category. Realistically, the urine-diverting geometry is something we license or design around, not something we claim. Nothing here is granted yet. What we have is a clear IP position and four areas for patentability assessment. The provisioning plan: file provisionals on the top two first, then full filings, with an optional PCT for international cover.</p></div>
+  <div class="call gold"><span class="cl">Caveat</span><p>The idea of a consumable that unlocks functions also exists in other industries, such as printers and lab analysers. In-bowl automated sampling is already commercial (Withings), and passive urine diversion is already commercial and patented (EOOS / Laufen save!). A registered patent agent must run a full cross-field search before we file, and claims must be drafted narrowly around what is ours, not the general category. Realistically, the urine-diverting geometry is something we license or design around, not something we claim. Nothing here is granted yet. What we have is four areas for patentability assessment and four areas for patentability assessment. The provisioning plan: file provisionals on the top two first, then full filings, with an optional PCT for international cover.</p></div>
   <div class="call teal"><span class="cl">This turns an IP problem into a partnership</span><p>The professor asked for strategic partners. A urine-diverting bowl is made by sanitaryware companies; a diagnostic layer is made by us. That is a natural licence or co-development deal. Laufen and its parent Roca already have the geometry, and Indian makers such as Hindware, Cera and Jaquar have the ceramic capability to build under licence. It also cuts our tooling risk, because we would not be inventing bowl hydrodynamics from scratch.</p></div>
 </section>
 
@@ -1183,7 +1186,7 @@
   <div class="tw"><table>
     <thead><tr><th>Version</th><th>For whom</th><th>Features and functionality</th><th>What must happen first</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td><strong>Lite (MVP)</strong></td><td>Homes</td><td>Ten-marker panel; validity gate; five household profiles; guests not tested; auto-clean; app and doctor alerts; backup battery; hard-water filter</td><td>Clinical study and CDSCO Class C licence</td><td><span class="chip g">In the 5-year plan</span></td></tr>
+      <tr><td><strong>Lite (MVP)</strong></td><td>Homes</td><td>Ten-marker panel; sample-quality check; five household profiles; guests not tested; auto-clean; app and doctor alerts; backup battery; hard-water filter</td><td>Clinical study and CDSCO Class C licence</td><td><span class="chip g">In the 5-year plan</span></td></tr>
       <tr><td>Lite add-on cartridges</td><td>Homes</td><td>Pregnancy (hCG); fertility (LH); electrolytes (sodium and potassium); same device</td><td>A new cartridge and its validation</td><td><span class="chip a">Planned</span></td></tr>
       <tr><td>Pro</td><td>Homes with kidney or diabetes risk</td><td>Creatinine; albumin-to-creatinine ratio; normalised kidney scores; richer doctor dashboard</td><td>Creatinine shelf-life research in Indian conditions</td><td><span class="chip a">Planned</span></td></tr>
       <tr><td>Care and Ward</td><td>Elder-care homes and hospital wards</td><td>Patient ID by QR code or nurse app; many users; staff dashboard; faster cleaning</td><td>A new design, validation and licence</td><td><span class="chip a">Planned</span></td></tr>
@@ -1232,7 +1235,7 @@
     <div class="card"><div class="n">MORE TESTS, SAME DEVICE</div><p style="margin-top:6px">Added panels unlock by cartridge on the same base, no new device and no site visit.</p></div>
       <div class="card"><div class="n">MORE PLACES</div><p style="margin-top:6px">Later versions could serve hospital wards or care homes. They are planned as future scalability after post-MVP research and are not in the five-year plan; the first version is for homes.</p></div>
     <div class="card"><div class="n">LOWER COST AT VOLUME</div><p style="margin-top:6px">Cartridge and device cost per unit fall with scale, which would allow a lower price over time. Not counted in the financial plan.</p></div>
-    <div class="card"><div class="n">A CONSENTED DATASET</div><p style="margin-top:6px">Daily readings build a population-health signal over time, strictly consented and DPDP-compliant. A by-product of scale, never the core model.</p></div>
+    <div class="card"><div class="n">A CONSENTED DATASET</div><p style="margin-top:6px">Daily readings build a population-health signal over time, strictly consented and designed for DPDP compliance. A by-product of scale, never the core model.</p></div>
   </div>
   <div class="call gold"><span class="cl">Headline</span><p>For BPP, we prove one urine panel. Pregnancy and hormones are the credible next cartridges. Colon cancer is a stool test our current bowl cannot do without new hardware, and we say so. A roadmap that names its limits is stronger than one that claims everything.</p></div>
 </section>
@@ -1241,7 +1244,7 @@
 <section class="tab" data-title="Validation" id="t-valid">
   <div class="eyebrow">Validation, every claim checked against itself</div>
   <h2>What is proven, what is a target, what still has to be tested</h2>
-  <p class="sintro">This holds the whole demo to account. Each claim is tagged by evidence level so nothing reads as a fact it has not earned. This is what makes it hold up under a professor's or an investor's questioning.</p>
+  <p class="sintro">This holds the whole demo to account. Each claim is tagged by evidence level so nothing reads as a fact it has not earned. It shows where the evidence stands today.</p>
 
   <div class="call teal"><span class="cl">Two different meanings of "validated", kept separate</span><p>The demo itself is fully checked and working: the 3D navigator, the architecture layers, the biomarker panel and the live simulator all run correctly and say only what the design supports. That build is validated. What is not yet validated is the product's clinical accuracy in the real world, which needs lab and hospital testing. It is not finished, and it is labelled that way below.</p></div>
   <div class="tw"><table>
@@ -1263,7 +1266,7 @@
       <tr><td>All cost figures</td><td><span class="eb validate">Indicative</span></td><td>Placeholders for completeness, pending real quotes.</td></tr>
       <tr><td>Competitor facts</td><td><span class="eb market">Public info</span></td><td>From the companies' public product pages, checked November 2026.</td></tr>
       <tr><td>Patent position</td><td><span class="eb validate">Not filed</span></td><td>Four areas for assessment, none filed; a cross-field search comes first.</td></tr>
-            <tr><td>Home demand at ₹82,600 including GST</td><td><span class="eb validate">Must validate</span></td><td>The survey is exploratory (140, mostly metro) and price expectation is below ₹50,000. A willingness-to-pay study of 300+ target homes in months 18 to 24 and refundable pre-orders (gate about 300) come before launch. Break-even holds at ₹59,999, not at ₹49,999.</td></tr>
+            <tr><td>Home demand at ₹82,600 including GST</td><td><span class="eb validate">Must validate</span></td><td>The survey is exploratory (140, mostly metro) and price expectation is below ₹50,000. A willingness-to-pay study of 300+ target homes in months 18 to 24 and refundable pre-orders (gate about 300) come before launch. At ₹59,999 EBITDA still turns positive in Year 5; at ₹49,999 it does not, though the plan stays funded.</td></tr>
       <tr><td>Regulatory pathway</td><td><span class="eb validate">In progress</span></td><td>WeScreen Lite CDSCO Class C, cartridge Class B; formal classification opinion in months 9 to 12; licence expected month 30; India-specific clinical evaluation mandatory.</td></tr>
     </tbody>
   </table></div>
