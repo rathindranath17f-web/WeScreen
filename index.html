@@ -312,6 +312,60 @@
     footer{padding:22px 14px 26px}
   }
 </style>
+
+<style id="exec2-style">
+  body{font-size:15.5px}
+  p{color:var(--ink2)}
+  /* reading progress */
+  .progress{position:fixed;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),#E2C27A);transform-origin:0 50%;transform:scaleX(0);z-index:70;pointer-events:none}
+  /* section hero */
+  .hero{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 36px 28px;margin:0 0 28px;box-shadow:0 1px 2px rgba(14,28,52,.04),0 18px 40px -34px rgba(14,28,52,.45)}
+  .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),#E2C27A)}
+  .hero::after{content:attr(data-n);position:absolute;right:26px;top:-14px;font-family:var(--serif);font-weight:700;font-size:120px;line-height:1;color:var(--navy);opacity:.05;pointer-events:none}
+  .hero .eyebrow{margin-bottom:10px}
+  .hero h2{margin-bottom:6px;max-width:44ch;line-height:1.18}
+  .hero .sintro,.hero .lead{margin:8px 0 0;position:relative}
+  #t-pitch .hero{background:radial-gradient(700px 300px at 92% 0%,rgba(61,190,143,.16),transparent 60%),linear-gradient(135deg,#0E1C34 0%,#16294A 55%,#1C3A60 100%);border:none;padding:52px 48px 46px;box-shadow:0 30px 60px -40px rgba(14,28,52,.9)}
+  #t-pitch .hero::before{width:100%;height:3px;bottom:auto}
+  #t-pitch .hero::after{color:#fff;opacity:.05}
+  #t-pitch .hero h1{color:#fff;max-width:24ch}
+  #t-pitch .hero .eyebrow{color:#E2C27A}
+  #t-pitch .hero .lead{color:#C9D4E5}
+  /* call-outs and tiles */
+  .call{border-radius:14px}
+  .call.navy{background:linear-gradient(135deg,#EDF1F7,#F5F7FB)}
+  .stat{border-radius:14px;padding:20px 20px 18px}
+  .stat .l{letter-spacing:.01em}
+  .card{border-radius:14px}
+  .card h3{letter-spacing:-.005em}
+  .tw{border-radius:14px}
+  td:first-child strong{color:var(--navy)}
+  h2{position:relative;line-height:1.2}
+  section.tab>h2,section.tab>.grid+h2,section.tab>.tw+h2{padding-top:6px}
+  /* back to top */
+  .totop{position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 12px 26px -12px rgba(14,28,52,.8);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s,background .2s;z-index:75}
+  .totop.show{opacity:1;transform:none;pointer-events:auto}
+  .totop:hover{background:var(--teal)}
+  /* gentle reveal */
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+  .rv.in{opacity:1;transform:none}
+  ::selection{background:#E9D9AE;color:var(--navy2)}
+  @media(max-width:900px){
+    .hero{padding:24px 22px 22px;border-radius:16px}
+    .hero::after{font-size:84px;right:14px;top:-8px}
+    #t-pitch .hero{padding:34px 24px 30px}
+  }
+  @media(max-width:640px){
+    body{font-size:15px}
+    .hero{padding:20px 18px 18px;margin-bottom:22px}
+    .totop{right:14px;bottom:16px;width:42px;height:42px}
+    .hero::after{display:none}
+    .grid:has(> .stat){grid-template-columns:1fr 1fr;gap:10px}
+    .stat{padding:16px 14px 14px}
+    .stat .v{font-size:26px}
+  }
+  @media print{header.top,.progress,.totop,.drawer,.scrim,.pager{display:none!important}.rv{opacity:1!important;transform:none!important}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -337,6 +391,8 @@
     </div>
   </div>
 </header>
+<div class="progress" id="progress"></div>
+<button type="button" class="totop" id="totop" aria-label="Back to top">&#8593;</button>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <div class="dhead"><span>Menu</span><button type="button" class="dclose" id="dclose" aria-label="Close menu">&#215;</button></div>
@@ -1495,6 +1551,18 @@
                  (nx?'<button type="button" class="pg next" data-to="'+nx.id+'"><span class="pk">Next &#8594;</span><span class="pn">'+title(nx.id)+'</span></button>':'<span></span>');
     sec.appendChild(pg);
   });
+  // section hero: wraps the opening eyebrow, heading and intro (no text change)
+  order.forEach(function(o,i){
+    var sec=byId[o.id], kids=[].slice.call(sec.children), take=[];
+    for(var j=0;j<kids.length;j++){var el=kids[j];
+      if(j===0&&el.classList.contains('eyebrow')){take.push(el);continue;}
+      if(take.length&&take.length<2&&/^H[12]$/.test(el.tagName)){take.push(el);continue;}
+      if(take.length===2&&el.tagName==='P'&&(el.classList.contains('lead')||el.classList.contains('sintro'))){take.push(el);}
+      break;}
+    if(take.length<2)return;
+    var h=document.createElement('div'); h.className='hero'; h.setAttribute('data-n',(i+1<10?'0':'')+(i+1)); h.setAttribute('data-g',o.g.name);
+    sec.insertBefore(h,take[0]); take.forEach(function(el){h.appendChild(el);});
+  });
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.pg');if(t)show(t.getAttribute('data-to'));});
   function show(id,noHash){
     var o=null; order.forEach(function(x){if(x.id===id)o=x;}); if(!o)return;
@@ -1891,6 +1959,24 @@
   var mq=window.matchMedia('(max-width:640px)');
   function re3d(){ if(window.__resize3D) setTimeout(window.__resize3D,60); }
   if(mq.addEventListener) mq.addEventListener('change',re3d); window.addEventListener('resize',re3d);
+})();
+</script>
+
+<script id="exec-js">
+(function(){
+  var pr=document.getElementById('progress'), tt=document.getElementById('totop');
+  function onScroll(){var h=document.documentElement, max=h.scrollHeight-h.clientHeight; var f=max>0?h.scrollTop/max:0;
+    pr.style.transform='scaleX('+f.toFixed(4)+')'; tt.classList.toggle('show',h.scrollTop>700);}
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); onScroll();
+  tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && 'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('main .card, main .stat, main .tw, main .call, main .pg').forEach(function(el){
+      var r=el.getBoundingClientRect(); if(r.top<window.innerHeight&&el.offsetParent!==null)return; el.classList.add('rv'); io.observe(el);});
+    // tabs that become visible later: reveal anything already on screen
+    document.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)el.classList.add('in');});},60);});
+  }
 })();
 </script>
 </body>
