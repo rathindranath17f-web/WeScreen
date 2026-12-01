@@ -174,6 +174,48 @@
   .progressbar{height:5px;background:var(--line);border-radius:100px;overflow:hidden;margin-top:12px}
   .progressbar .pf{height:100%;width:0;background:var(--teal);border-radius:100px;transition:width .25s}
 </style>
+
+<style id="mobile-fit">
+@media(max-width:640px){
+  main{padding:22px 14px 56px}
+  .tw{overflow:visible;border:none;border-radius:0}
+  .tw table{min-width:0;font-size:13.5px}
+  .tw thead{display:none}
+  .tw table,.tw tbody,.tw tfoot,.tw tr,.tw td{display:block;width:100%}
+  .tw tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:#fff;overflow:hidden}
+  .tw td{border-top:none;padding:7px 12px;background:#fff;overflow-wrap:anywhere}
+  .tw tr:nth-child(even) td{background:#fff}
+  .tw td:first-child{background:var(--navytint);color:var(--ink);font-weight:600;padding:10px 12px}
+  .tw tr:nth-child(even) td:first-child{background:var(--navytint)}
+  .tw td:empty{display:none}
+  .tw td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:2px;font-weight:500}
+  .tw td.short:not(:first-child){display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right}
+  .tw td.short:not(:first-child)::before{margin:0;text-align:left;flex:0 1 auto}
+  .tw tfoot tr{border:2px solid var(--navy)}
+  .tw tfoot td{border-top:none!important}
+  .chip,.eb{font-size:11px}
+  .rail{flex-wrap:wrap;overflow-x:visible;justify-content:flex-start}
+  .revent{min-width:64px}
+  .revent .rr{font-size:10.5px}
+  .stage3d{aspect-ratio:auto;min-height:0;height:430px}
+  .lbl3d{font-size:11px}
+  .tw table.numtab{display:table;font-size:12.5px}
+  .tw table.numtab thead{display:table-header-group}
+  .tw table.numtab tbody{display:table-row-group}
+  .tw table.numtab tfoot{display:table-footer-group}
+  .tw table.numtab tr{display:table-row;border:none;border-radius:0;margin:0}
+  .tw table.numtab td,.tw table.numtab th{display:table-cell;width:auto;padding:7px 6px;border-top:1px solid var(--line);text-align:right}
+  .tw table.numtab td.short:not(:first-child),.tw table.numtab td:not(:first-child){display:table-cell;white-space:nowrap;text-align:right}
+  .tw table.numtab td:not(.short){white-space:normal;text-align:left}
+  .tw table.numtab th{font-size:11px}
+  .tw table.numtab td:first-child,.tw table.numtab th:first-child{text-align:left;white-space:normal;padding-left:10px;font-weight:600}
+  .tw table.numtab td::before{content:none!important}
+  .tw:has(table.numtab){border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  footer{padding:22px 6px 0}
+  footer p{font-size:10.5px;overflow-wrap:anywhere}
+  .lbl3d:not(.on) .txt{display:none}
+}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1651,6 +1693,30 @@
     loop();
   };
   window.__resize3D=function(){var c=document.getElementById('c3d');if(renderer&&c.clientWidth){renderer.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix();}};
+})();
+</script>
+
+<script id="mobile-fit-js">
+(function(){
+  function label(){
+    document.querySelectorAll('.tw table').forEach(function(t){
+      var hr=t.querySelector('thead tr');
+      var heads=hr?[].map.call(hr.children,function(h){return h.textContent.trim();}):[];
+      var cells=t.querySelectorAll('tbody td:not(:first-child)'),sh=0;[].forEach.call(cells,function(c){if(c.textContent.trim().length<=12)sh++;});
+      if(cells.length&&sh/cells.length>=0.8&&heads.length>=4&&heads.slice(1).every(function(h){return h.length<=12;}))t.classList.add('numtab');
+      t.querySelectorAll('tbody tr, tfoot tr').forEach(function(tr){
+        [].forEach.call(tr.children,function(td,i){
+          if(heads[i]) td.setAttribute('data-label',heads[i]);
+          var txt=td.textContent.trim();
+          if(txt.length<=24 && (heads[i]||'').length<=34 && !td.querySelector('br,ul,p')) td.classList.add('short');
+        });
+      });
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',label); else label();
+  var mq=window.matchMedia('(max-width:640px)');
+  function re3d(){ if(window.__resize3D) setTimeout(window.__resize3D,60); }
+  if(mq.addEventListener) mq.addEventListener('change',re3d); window.addEventListener('resize',re3d);
 })();
 </script>
 </body>
